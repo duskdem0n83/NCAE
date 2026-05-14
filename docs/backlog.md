@@ -82,6 +82,8 @@ This backlog tracks the trainer described in `docs/vision.md` and `docs/engineer
    .\scripts\import-github-issues.ps1 -Owner "you" -Repo "ncae-trainer" -DryRun
    ```
 
+   With `-DryRun`, no GitHub token is required.
+
 The script creates **labels** (`epic:E-01` … `epic:E-05`, `sprint:1` … `sprint:5`, `type:story|task|docs`), **milestones** `Sprint 1` … `Sprint 5`, then **issues** with titles like `S1-I-003: Implement trainer list`. Re-running the script **skips** issues whose titles already exist.
 
 ### GitHub CLI alternative

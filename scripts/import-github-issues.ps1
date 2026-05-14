@@ -32,8 +32,13 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-if ([string]::IsNullOrWhiteSpace($Token)) {
-  throw "GITHUB_TOKEN is empty. Set it or pass -Token."
+$script:TrainerDryRun = $DryRun.IsPresent
+
+if (-not $script:TrainerDryRun -and [string]::IsNullOrWhiteSpace($Token)) {
+  throw "GITHUB_TOKEN is empty. Set it or pass -Token (not required when -DryRun)."
+}
+if ($script:TrainerDryRun -and [string]::IsNullOrWhiteSpace($Token)) {
+  $Token = "dry-run-not-used"
 }
 
 $api = "https://api.github.com/repos/$Owner/$Repo"
@@ -50,15 +55,15 @@ function Invoke-GH {
     [object]$Body = $null
   )
   $params = @{
-    Uri         = $Uri
-    Method      = $Method
-    Headers     = $headers
-    ContentType = "application/json"
+    Uri     = $Uri
+    Method  = $Method
+    Headers = $headers
   }
   if ($null -ne $Body) {
+    $params.ContentType = "application/json"
     $params.Body = ($Body | ConvertTo-Json -Depth 20 -Compress)
   }
-  if ($DryRun) {
+  if ($script:TrainerDryRun) {
     Write-Host "DRY $Method $Uri body=$($params.Body)"
     return $null
   }
@@ -67,7 +72,7 @@ function Invoke-GH {
 
 function Ensure-Label {
   param([string]$Name, [string]$Color, [string]$Description)
-  if ($DryRun) {
+  if ($script:TrainerDryRun) {
     Write-Host "DRY label: $Name"
     return
   }
@@ -86,7 +91,7 @@ function Ensure-Label {
 }
 
 function Get-MilestonesMap {
-  if ($DryRun) { return @{} }
+  if ($script:TrainerDryRun) { return @{} }
   $list = Invoke-GH -Method Get -Uri "$api/milestones?state=all&per_page=100"
   $map = @{}
   foreach ($m in $list) {
@@ -97,7 +102,7 @@ function Get-MilestonesMap {
 
 function Ensure-Milestone {
   param([string]$Title, [string]$Description)
-  if ($DryRun) {
+  if ($script:TrainerDryRun) {
     Write-Host "DRY milestone: $Title"
     return 1
   }
@@ -114,19 +119,25 @@ function Ensure-Milestone {
 }
 
 function Get-ExistingIssueTitles {
-  if ($DryRun) { return @() }
   $titles = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
   $page = 1
-  while ($true) {
+  $maxPages = 100
+  while ($page -le $maxPages) {
     $uri = "$api/issues?state=all&per_page=100&page=$page"
     $batch = Invoke-GH -Method Get -Uri $uri
-    if (-not $batch -or $batch.Count -eq 0) { break }
-    foreach ($it in $batch) {
+    if ($null -eq $batch) { break }
+    $items = @($batch)
+    if ($items.Count -eq 0) { break }
+    foreach ($it in $items) {
+      if ($null -eq $it) { continue }
       if ($it.pull_request) { continue }
       [void]$titles.Add($it.title)
     }
-    if ($batch.Count -lt 100) { break }
+    if ($items.Count -lt 100) { break }
     $page++
+  }
+  if ($page -gt $maxPages) {
+    Write-Warning "Stopped listing issues after $maxPages pages (safety cap)."
   }
   return $titles
 }
@@ -184,28 +195,32 @@ foreach ($s in 1..5) {
   $milestoneNum[$s] = Ensure-Milestone -Title $title -Description $desc
 }
 
-$existing = Get-ExistingIssueTitles
+if ($script:TrainerDryRun) {
+  $existing = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+} else {
+  $existing = Get-ExistingIssueTitles
+}
 
 $issues = @(
-  @{ id = "S1-I-001"; sprint = 1; epic = "E-01"; type = "story"; title = "Add Python package scaffold + README"; ac = @("`pip install -e .` installs `trainer` console script") },
-  @{ id = "S1-I-002"; sprint = 1; epic = "E-01"; type = "story"; title = "Parse ``scenario.yaml`` minimal schema"; ac = @("Invalid YAML fails with exit 2 and clear message") },
-  @{ id = "S1-I-003"; sprint = 1; epic = "E-01"; type = "story"; title = "Implement ``trainer list``"; ac = @("Lists ``tutorial-01`` from bundled scenarios dir") },
-  @{ id = "S1-I-004"; sprint = 1; epic = "E-01"; type = "story"; title = "Implement ``trainer run tutorial-01``"; ac = @("Runs validators; prints PASS/FAIL summary") },
-  @{ id = "S1-I-005"; sprint = 1; epic = "E-01"; type = "story"; title = "Bundle ``tutorial-01`` with noop check"; ac = @("Validator exits 0; documented in README (``checks/ok.py`` and optional ``checks/ok.sh`` on Linux)") },
+  @{ id = "S1-I-001"; sprint = 1; epic = "E-01"; issueType = "story"; title = "Add Python package scaffold + README"; ac = @("`pip install -e .` installs `trainer` console script") },
+  @{ id = "S1-I-002"; sprint = 1; epic = "E-01"; issueType = "story"; title = "Parse ``scenario.yaml`` minimal schema"; ac = @("Invalid YAML fails with exit 2 and clear message") },
+  @{ id = "S1-I-003"; sprint = 1; epic = "E-01"; issueType = "story"; title = "Implement ``trainer list``"; ac = @("Lists ``tutorial-01`` from bundled scenarios dir") },
+  @{ id = "S1-I-004"; sprint = 1; epic = "E-01"; issueType = "story"; title = "Implement ``trainer run tutorial-01``"; ac = @("Runs validators; prints PASS/FAIL summary") },
+  @{ id = "S1-I-005"; sprint = 1; epic = "E-01"; issueType = "story"; title = "Bundle ``tutorial-01`` with noop check"; ac = @("Validator exits 0; documented in README (``checks/ok.py`` and optional ``checks/ok.sh`` on Linux)") },
 
-  @{ id = "S2-I-001"; sprint = 2; epic = "E-01"; type = "story"; title = "``trainer doctor`` command"; ac = @("Checks Python, PyYAML, scenarios path") },
-  @{ id = "S2-I-002"; sprint = 2; epic = "E-04"; type = "story"; title = "Scenario path sandbox"; ac = @("Rejects traversal paths by default") },
-  @{ id = "S2-I-003"; sprint = 2; epic = "E-01"; type = "task"; title = "Schema version field + validation"; ac = @("Warn on unknown ``schema_version``") },
-  @{ id = "S2-I-004"; sprint = 2; epic = "E-04"; type = "docs"; title = "Document VM snapshot workflow"; ac = @("Linked from README") },
+  @{ id = "S2-I-001"; sprint = 2; epic = "E-01"; issueType = "story"; title = "``trainer doctor`` command"; ac = @("Checks Python, PyYAML, scenarios path") },
+  @{ id = "S2-I-002"; sprint = 2; epic = "E-04"; issueType = "story"; title = "Scenario path sandbox"; ac = @("Rejects traversal paths by default") },
+  @{ id = "S2-I-003"; sprint = 2; epic = "E-01"; issueType = "task"; title = "Schema version field + validation"; ac = @("Warn on unknown ``schema_version``") },
+  @{ id = "S2-I-004"; sprint = 2; epic = "E-04"; issueType = "docs"; title = "Document VM snapshot workflow"; ac = @("Linked from README") },
 
-  @{ id = "S3-I-001"; sprint = 3; epic = "E-02"; type = "story"; title = "Timeline inject MVP"; ac = @("One delayed shell inject before validators") },
-  @{ id = "S3-I-002"; sprint = 3; epic = "E-02"; type = "task"; title = "Inject audit log to state dir"; ac = @("Append-only JSON lines") },
+  @{ id = "S3-I-001"; sprint = 3; epic = "E-02"; issueType = "story"; title = "Timeline inject MVP"; ac = @("One delayed shell inject before validators") },
+  @{ id = "S3-I-002"; sprint = 3; epic = "E-02"; issueType = "task"; title = "Inject audit log to state dir"; ac = @("Append-only JSON lines") },
 
-  @{ id = "S4-I-001"; sprint = 4; epic = "E-03"; type = "story"; title = "Scenario: availability drill"; ac = @("systemd unit stop inject + recovery checks") },
-  @{ id = "S4-I-002"; sprint = 4; epic = "E-03"; type = "story"; title = "Scenario: simple hardening drill"; ac = @("Permission/firewall delta with checks") },
+  @{ id = "S4-I-001"; sprint = 4; epic = "E-03"; issueType = "story"; title = "Scenario: availability drill"; ac = @("systemd unit stop inject + recovery checks") },
+  @{ id = "S4-I-002"; sprint = 4; epic = "E-03"; issueType = "story"; title = "Scenario: simple hardening drill"; ac = @("Permission/firewall delta with checks") },
 
-  @{ id = "S5-I-001"; sprint = 5; epic = "E-05"; type = "story"; title = "``--report-json`` stable schema"; ac = @("Documented JSON v1") },
-  @{ id = "S5-I-002"; sprint = 5; epic = "E-05"; type = "story"; title = "``--seed`` for RNG / inject order"; ac = @("Same seed → same order in golden test") }
+  @{ id = "S5-I-001"; sprint = 5; epic = "E-05"; issueType = "story"; title = "``--report-json`` stable schema"; ac = @("Documented JSON v1") },
+  @{ id = "S5-I-002"; sprint = 5; epic = "E-05"; issueType = "story"; title = "``--seed`` for RNG / inject order"; ac = @("Same seed → same order in golden test") }
 )
 
 foreach ($row in $issues) {
@@ -227,7 +242,7 @@ $acLines
 |-------|-------|
 | Backlog ID | $($row.id) |
 | Epic | $($row.epic) |
-| Type | $($row.type) |
+| Type | $($row.issueType) |
 | Sprint | $($row.sprint) |
 
 _Generated by ``scripts/import-github-issues.ps1`` from ``docs/backlog.md``._
@@ -236,11 +251,11 @@ _Generated by ``scripts/import-github-issues.ps1`` from ``docs/backlog.md``._
   $labels = @(
     "epic:$($row.epic)",
     "sprint:$($row.sprint)",
-    "type:$($row.type)"
+    "type:$($row.issueType)"
   )
 
   $ms = $milestoneNum[$row.sprint]
-  if ($DryRun) {
+  if ($script:TrainerDryRun) {
     Write-Host "DRY issue: $fullTitle labels=$($labels -join ',') milestone=$ms"
     continue
   }
