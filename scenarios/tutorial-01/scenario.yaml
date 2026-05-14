@@ -1,0 +1,11 @@
+id: tutorial-01
+title: Tutorial - engine smoke test
+description: >
+  Verifies the trainer can load this pack and execute validators. Run inside
+  your Linux lab VM after `trainer doctor` is clean.
+inject:
+  mode: none
+validators:
+  - id: smoke-python
+    description: Python validator exits zero (portable smoke check).
+    run: checks/ok.py

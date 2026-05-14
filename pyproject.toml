@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ncae-trainer"
+version = "0.1.0"
+description = "Shell-centric NCAE-style lab trainer for VirtualBox Linux guests"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+trainer = "ncae_trainer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
