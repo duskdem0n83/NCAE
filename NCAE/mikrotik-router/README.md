@@ -1,4 +1,4 @@
-# MikroTik router VM (CHR)
+﻿# MikroTik router VM (CHR)
 
 **VM name:** `ncae-router`  
 **OS:** MikroTik RouterOS (CHR image)  
@@ -9,7 +9,7 @@ RouterOS is **not** stored in git (license/vendor). This folder has the **lab pl
 ## Clone on your Windows host (for notes)
 
 ```bash
-git clone https://github.com/duskdem0n83/NCAE.git
+git clone https://github.com/duskdemon83/NCAE.git
 cd NCAE/mikrotik-router
 ```
 

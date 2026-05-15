@@ -1,4 +1,4 @@
-# Mail VM (Rocky Linux)
+﻿# Mail VM (Rocky Linux)
 
 **VM name:** `ncae-mail`  
 **OS:** Rocky Linux 9  
@@ -7,7 +7,7 @@
 ## Clone on this machine
 
 ```bash
-git clone https://github.com/duskdem0n83/NCAE.git
+git clone https://github.com/duskdemon83/NCAE.git
 cd NCAE/mail
 chmod +x bootstrap.sh
 ./bootstrap.sh

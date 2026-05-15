@@ -1,13 +1,13 @@
-# NCAE lab services
+﻿# NCAE lab services
 
 One GitHub repo, **one folder per VM role**. Clone once on each machine (or clone once and use only the subfolder you need).
 
-**Repository:** https://github.com/duskdem0n83/NCAE
+**Repository:** https://github.com/duskdemon83/NCAE
 
 ## Clone on any VM
 
 ```bash
-git clone https://github.com/duskdem0n83/NCAE.git
+git clone https://github.com/duskdemon83/NCAE.git
 cd NCAE
 ```
 
@@ -29,7 +29,7 @@ Shared lab docs (network, VirtualBox): [`../docs/`](../docs/) at repo root.
 ## Example: web server VM
 
 ```bash
-git clone https://github.com/duskdem0n83/NCAE.git
+git clone https://github.com/duskdemon83/NCAE.git
 cd NCAE/web-server
 cat README.md
 # follow bootstrap.sh on Ubuntu

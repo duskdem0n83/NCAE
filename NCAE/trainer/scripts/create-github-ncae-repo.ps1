@@ -1,6 +1,6 @@
-<#
+﻿<#
 .SYNOPSIS
-  Creates https://github.com/duskdem0n83/NCAE if it does not exist yet.
+  Creates https://github.com/duskdemon83/NCAE if it does not exist yet.
 
 .EXAMPLE
   $env:GITHUB_TOKEN = "ghp_..."   # classic PAT with repo scope, or fine-grained with Contents+Administration
@@ -8,7 +8,7 @@
 #>
 [CmdletBinding()]
 param(
-  [string]$Owner = "duskdem0n83",
+  [string]$Owner = "duskdemon83",
   [string]$Repo = "NCAE",
   [string]$Token = $env:GITHUB_TOKEN
 )
@@ -43,4 +43,4 @@ $body = @{
 } | ConvertTo-Json
 
 Invoke-RestMethod -Uri "https://api.github.com/user/repos" -Headers $headers -Method Post -Body $body -ContentType "application/json"
-Write-Host "Created https://github.com/$Owner/$Repo — run: git push -u origin main"
+Write-Host "Created https://github.com/$Owner/$Repo â€” run: git push -u origin main"

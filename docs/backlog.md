@@ -1,4 +1,4 @@
-# Product backlog: epics, sprints, and issues
+﻿# Product backlog: epics, sprints, and issues
 
 This backlog tracks the trainer described in `docs/vision.md` and `docs/engineering-spec.md`. IDs are stable for import into a tracker (GitHub Issues, Linear, etc.).
 
@@ -62,18 +62,18 @@ This backlog tracks the trainer described in `docs/vision.md` and `docs/engineer
 | Issue ID   | Title                                    | Epic | Type   | Acceptance criteria |
 |------------|------------------------------------------|------|--------|---------------------|
 | S5-I-001   | `--report-json` stable schema            | E-05 | Story  | Documented JSON v1 |
-| S5-I-002   | `--seed` for RNG / inject order          | E-05 | Story  | Same seed → same order in golden test |
+| S5-I-002   | `--seed` for RNG / inject order          | E-05 | Story  | Same seed â†’ same order in golden test |
 
 ## GitHub import (labels, milestones, issues)
 
 1. Create an **empty** repository on GitHub (for example `ncae-trainer`) under your user or org.
-2. Push this project’s `main` branch to that repository.
+2. Push this projectâ€™s `main` branch to that repository.
 3. Create a **fine-grained PAT** (or classic token) with permission to create **issues** and **milestones** on that repo (`Contents: Read` is enough alongside **Issues: Write** for the API calls used).
 4. In PowerShell from the repo root:
 
    ```powershell
    $env:GITHUB_TOKEN = "<your-token>"
-   .\NCAE\trainer\scripts\import-github-issues.ps1 -Owner "duskdem0n83" -Repo "NCAE"
+   .\NCAE\trainer\scripts\import-github-issues.ps1 -Owner "duskdemon83" -Repo "NCAE"
    ```
 
    Optional dry run (no HTTP mutations inside `Invoke-GH`; labels/milestones still print as DRY):
@@ -84,7 +84,7 @@ This backlog tracks the trainer described in `docs/vision.md` and `docs/engineer
 
    With `-DryRun`, no GitHub token is required.
 
-The script creates **labels** (`epic:E-01` … `epic:E-05`, `sprint:1` … `sprint:5`, `type:story|task|docs`), **milestones** `Sprint 1` … `Sprint 5`, then **issues** with titles like `S1-I-003: Implement trainer list`. Re-running the script **skips** issues whose titles already exist.
+The script creates **labels** (`epic:E-01` â€¦ `epic:E-05`, `sprint:1` â€¦ `sprint:5`, `type:story|task|docs`), **milestones** `Sprint 1` â€¦ `Sprint 5`, then **issues** with titles like `S1-I-003: Implement trainer list`. Re-running the script **skips** issues whose titles already exist.
 
 ### GitHub CLI alternative
 

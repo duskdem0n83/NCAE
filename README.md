@@ -1,6 +1,6 @@
-# NCAE lab (GitHub: duskdem0n83/NCAE)
+﻿# NCAE lab (GitHub: duskdemon83/NCAE)
 
-If **`https://github.com/duskdem0n83/NCAE`** is empty or 404, create the **empty** repo on GitHub first — see **[`docs/FIRST-PUSH.md`](docs/FIRST-PUSH.md)**.
+If **`https://github.com/duskdemon83/NCAE`** is empty or 404, create the **empty** repo on GitHub first â€” see **[`docs/FIRST-PUSH.md`](docs/FIRST-PUSH.md)**.
 
 VirtualBox lab for NCAE-style practice: **MikroTik router**, **Ubuntu web server**, **Rocky Linux** per service (DNS, mail, database), plus a **Python trainer** CLI.
 
@@ -20,7 +20,7 @@ docs/                # VirtualBox guides
 **Clone (any VM):**
 
 ```bash
-git clone https://github.com/duskdem0n83/NCAE.git
+git clone https://github.com/duskdemon83/NCAE.git
 cd NCAE
 ```
 

@@ -1,6 +1,6 @@
-# Lab topology (NCAE-style)
+﻿# Lab topology (NCAE-style)
 
-GitHub monorepo: **https://github.com/duskdem0n83/NCAE** — one subfolder per VM under [`NCAE/`](../NCAE/README.md).
+GitHub monorepo: **https://github.com/duskdemon83/NCAE** â€” one subfolder per VM under [`NCAE/`](../NCAE/README.md).
 
 ## VMs
 
@@ -24,7 +24,7 @@ Optional: install [`NCAE/trainer/`](../NCAE/trainer/) on any Linux guest for sce
 ## Clone on each VM
 
 ```bash
-git clone https://github.com/duskdem0n83/NCAE.git
+git clone https://github.com/duskdemon83/NCAE.git
 cd NCAE/<service-folder>
 ```
 

@@ -1,4 +1,4 @@
-# DNS VM (Rocky Linux)
+﻿# DNS VM (Rocky Linux)
 
 **VM name:** `ncae-dns`  
 **OS:** Rocky Linux 9  
@@ -7,7 +7,7 @@
 ## Clone on this machine
 
 ```bash
-git clone https://github.com/duskdem0n83/NCAE.git
+git clone https://github.com/duskdemon83/NCAE.git
 cd NCAE/dns
 chmod +x bootstrap.sh
 ./bootstrap.sh

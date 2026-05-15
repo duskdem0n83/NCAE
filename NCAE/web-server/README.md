@@ -1,4 +1,4 @@
-# Web server VM (Ubuntu)
+﻿# Web server VM (Ubuntu)
 
 **VM name:** `ncae-web`  
 **OS:** Ubuntu 22.04 LTS  
@@ -7,7 +7,7 @@
 ## Clone on this machine
 
 ```bash
-git clone https://github.com/duskdem0n83/NCAE.git
+git clone https://github.com/duskdemon83/NCAE.git
 cd NCAE/web-server
 ```
 
