@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 import yaml
+
+KNOWN_SCHEMA_VERSIONS = frozenset({"1"})
 
 
 @dataclass
@@ -21,6 +23,30 @@ class ScenarioSpec:
     description: str
     inject_mode: str
     validators: list[ValidatorSpec]
+    schema_version: str
+
+
+def _normalize_schema_version(raw: object) -> str:
+    if raw is None:
+        return "1"
+    if isinstance(raw, bool):
+        raise ValueError("schema_version must not be a boolean")
+    if isinstance(raw, int):
+        return str(raw)
+    if isinstance(raw, str):
+        s = raw.strip()
+        return s if s else "1"
+    raise ValueError("schema_version must be a string or integer")
+
+
+def _warn_unknown_schema_version(scenario_id: str, version: str) -> None:
+    if version in KNOWN_SCHEMA_VERSIONS:
+        return
+    known = ", ".join(sorted(KNOWN_SCHEMA_VERSIONS))
+    print(
+        f"WARN: scenario {scenario_id!r}: unsupported schema_version {version!r} (known: {known})",
+        file=sys.stderr,
+    )
 
 
 def load_scenario(path: Path) -> ScenarioSpec:
@@ -30,6 +56,9 @@ def load_scenario(path: Path) -> ScenarioSpec:
     sid = raw.get("id")
     if not isinstance(sid, str) or not sid.strip():
         raise ValueError("missing or invalid string field: id")
+    sid = sid.strip()
+    schema_version = _normalize_schema_version(raw.get("schema_version"))
+    _warn_unknown_schema_version(sid, schema_version)
     title = raw.get("title")
     if not isinstance(title, str):
         title = sid
@@ -60,11 +89,12 @@ def load_scenario(path: Path) -> ScenarioSpec:
             raise ValueError(f"validators[{i}].run invalid")
         validators.append(ValidatorSpec(id=vid, description=vdesc, run=run.strip()))
     return ScenarioSpec(
-        scenario_id=sid.strip(),
+        scenario_id=sid,
         title=title,
         description=desc,
         inject_mode=mode,
         validators=validators,
+        schema_version=schema_version,
     )
 
 
