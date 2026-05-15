@@ -2,24 +2,29 @@
 
 Use this after your project works locally (Windows or Linux).
 
-## 1. Create an empty repository on GitHub
+## 1. Create the repository on GitHub (once)
 
-1. Log in at [github.com](https://github.com).
-2. **New repository** (green button or plus menu).
-3. Choose the name **`NCAE`** (must match `https://github.com/duskdem0n83/NCAE`).
-4. Leave **Add a README** unchecked if you already have a local repo to push.
-5. Create the repository. GitHub will show you “push an existing repository” commands; you can follow those or the steps below.
+If **https://github.com/duskdem0n83/NCAE** does not exist yet, either:
+
+- Create it in the browser (**New repository** → name `NCAE`, empty), or  
+- From PowerShell (PAT with **`repo`** scope or permission to create repositories):
+
+```powershell
+cd 'C:\Users\duskd\Cursor-Projects\NCAE environment'
+$env:GITHUB_TOKEN = "ghp_xxxxxxxx"
+.\NCAE\trainer\scripts\create-github-ncae-repo.ps1
+```
+
+Then continue with **§2 Push**.
 
 ## 2. Push your local project (first time)
 
-On **Windows PowerShell** in your project folder (with or without `.venv`; `git` must be installed):
+On **Windows PowerShell**:
 
 ```powershell
 cd 'C:\Users\duskd\Cursor-Projects\NCAE environment'
 git status
 ```
-
-This repository is published as **https://github.com/duskdem0n83/NCAE** with service subfolders under **`NCAE/`**.
 
 If you have not set `user.name` / `user.email` globally:
 
