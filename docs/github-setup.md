@@ -6,7 +6,7 @@ Use this after your project works locally (Windows or Linux).
 
 1. Log in at [github.com](https://github.com).
 2. **New repository** (green button or plus menu).
-3. Choose a name (for example `ncae-trainer`).
+3. Choose the name **`NCAE`** (must match `https://github.com/duskdem0n83/NCAE`).
 4. Leave **Add a README** unchecked if you already have a local repo to push.
 5. Create the repository. GitHub will show you “push an existing repository” commands; you can follow those or the steps below.
 
@@ -19,6 +19,8 @@ cd 'C:\Users\duskd\Cursor-Projects\NCAE environment'
 git status
 ```
 
+This repository is published as **https://github.com/duskdem0n83/NCAE** with service subfolders under **`NCAE/`**.
+
 If you have not set `user.name` / `user.email` globally:
 
 ```powershell
@@ -26,10 +28,10 @@ git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 ```
 
-Add the remote (replace `YOUR_USER` and `YOUR_REPO`):
+Add the remote (first time only):
 
 ```powershell
-git remote add origin https://github.com/YOUR_USER/YOUR_REPO.git
+git remote add origin https://github.com/duskdem0n83/NCAE.git
 ```
 
 Rename the default branch to `main` if you want to match GitHub’s default:
@@ -57,13 +59,13 @@ On **Windows**, with a token that can create **issues** and **milestones** on th
 ```powershell
 cd 'C:\Users\duskd\Cursor-Projects\NCAE environment'
 $env:GITHUB_TOKEN = "ghp_xxxxxxxx"   # or fine-grained PAT
-.\scripts\import-github-issues.ps1 -Owner "YOUR_USER" -Repo "YOUR_REPO"
+.\NCAE\trainer\scripts\import-github-issues.ps1 -Owner "duskdem0n83" -Repo "NCAE"
 ```
 
 Dry run (no token required):
 
 ```powershell
-.\scripts\import-github-issues.ps1 -Owner "YOUR_USER" -Repo "YOUR_REPO" -DryRun
+.\NCAE\trainer\scripts\import-github-issues.ps1 -Owner "duskdem0n83" -Repo "NCAE" -DryRun
 ```
 
 Details and label names: **GitHub import** section in `docs/backlog.md`.

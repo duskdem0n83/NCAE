@@ -1,52 +1,46 @@
-# NCAE lab trainer
+# NCAE lab (GitHub: duskdem0n83/NCAE)
 
-Unofficial practice tool for **NCAE-style** Linux service work: scenarios, checks, and debriefs meant to run in a **VirtualBox Linux guest** (Ubuntu 22.04 LTS is the reference).
+VirtualBox lab for NCAE-style practice: **MikroTik router**, **Ubuntu web server**, **Rocky Linux** per service (DNS, mail, database), plus a **Python trainer** CLI.
 
-Documentation:
+## Repository layout
 
-- `docs/prompts.md` — meta-prompt used to shape the vision
-- `docs/vision.md` — product vision
-- `docs/engineering-spec.md` — technical specification
-- `docs/backlog.md` — epics, sprints, and issues
-- `docs/virtualbox-ubuntu.md` — **Ubuntu VM in VirtualBox** (step-by-step)
-- `docs/github-setup.md` — **GitHub repo, push, PAT, issue import**
+```
+NCAE/
+  mikrotik-router/   # CHR router (config notes + network-plan.rsc)
+  web-server/        # Ubuntu
+  dns/               # Rocky
+  mail/              # Rocky
+  database/          # Rocky
+  trainer/           # ncae-trainer Python package
+docs/                # VirtualBox guides
+```
 
-## Install (development)
+**Clone (any VM):**
 
 ```bash
-cd /path/to/this/repo
-python3.11 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/duskdem0n83/NCAE.git
+cd NCAE
+```
+
+Service-specific steps: [`NCAE/README.md`](NCAE/README.md)
+
+## Windows (trainer smoke test)
+
+```powershell
+cd NCAE\trainer
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -e .
+python -m ncae_trainer doctor
+python -m ncae_trainer run tutorial-01
 ```
 
-## Commands
+## Documentation
 
-```bash
-trainer doctor
-trainer list
-trainer run tutorial-01
-```
-
-Use `--scenarios-dir PATH` if your scenario packs live somewhere other than the default (`scenarios/` next to the current working directory, or next to the repo when developing).
-
-## VirtualBox (Ubuntu lab VM)
-
-Step-by-step (install Ubuntu, Guest Additions, `git clone`, venv, run trainer, snapshots): **`docs/virtualbox-ubuntu.md`**.
-
-Summary:
-
-1. Build an Ubuntu VM in VirtualBox, install this repo **inside the guest**, run `python -m ncae_trainer doctor` and `python -m ncae_trainer run tutorial-01`.
-2. Take snapshot **`trainer-clean`** when everything is green; restore it when you want a reset.
-
-## Safety
-
-Scenario execution stays under the resolved scenarios directory unless `NCAE_TRAINER_UNSAFE_PATHS=1` is set (not recommended).
-
-## GitHub
-
-First-time push, HTTPS token, and bulk issue import: **`docs/github-setup.md`**.
-
-CI runs on push/PR via `.github/workflows/ci.yml` (Ubuntu smoke: install, `doctor`, `run tutorial-01`).
-
-To bulk-create **labels, milestones, and issues** from `docs/backlog.md`, use `scripts/import-github-issues.ps1` (see the “GitHub import” section in `docs/backlog.md`).
+| Topic | Doc |
+|-------|-----|
+| Full topology + IPs | [`docs/lab-topology.md`](docs/lab-topology.md) |
+| MikroTik CHR | [`docs/virtualbox-mikrotik.md`](docs/virtualbox-mikrotik.md) |
+| Ubuntu web VM | [`docs/virtualbox-ubuntu.md`](docs/virtualbox-ubuntu.md) |
+| Rocky service VMs | [`docs/virtualbox-rocky.md`](docs/virtualbox-rocky.md) |
+| Push / GitHub issues | [`docs/github-setup.md`](docs/github-setup.md) |

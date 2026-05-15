@@ -1,7 +1,7 @@
 # Software engineering specification
 
 **Product:** NCAE-style lab trainer (see `docs/vision.md`)  
-**Reference guest:** Ubuntu 22.04 LTS, systemd, x86_64  
+**Reference guests:** Ubuntu 22.04 LTS (web server), Rocky Linux 8/9 (other services); systemd, x86_64  
 **Primary interface:** POSIX shell + Python CLI
 
 ## 1. Goals and scope
@@ -70,7 +70,8 @@ title: Tutorial — engine smoke test
 description: >
   Short description for humans.
 requires:
-  distro: ubuntu-22.04   # informational; engine may warn only
+  role: web              # web | services (informational for now)
+  distro: ubuntu-22.04 # or rocky-9 for non-web packs; engine may warn only
   commands: [systemctl] # optional; doctor checks PATH
 inject:
   mode: none              # none | timeline (MVP: none or simple timeline)

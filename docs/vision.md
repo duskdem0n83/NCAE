@@ -65,7 +65,7 @@ Runs the trainer on a **disposable VM snapshot**; values **idempotent setup**, s
 
 **In scope for MVP**
 
-- CLI runner on Linux guest, **one golden path distro** (document Ubuntu 22.04 LTS as reference).
+- CLI runner on Linux guests; **two reference distros**: **Ubuntu 22.04 LTS** (web server role), **Rocky Linux 8/9** (all other service roles).
 - **Scenario pack format** (YAML or TOML) with validators as executable checks returning structured JSON to stdout.
 - **Three bundled scenarios:** tutorial (no adversary), availability drill, simple hardening drill.
 - **Local scoring:** time, pass/fail per check, written debrief to `stdout` and optional JSON file.
@@ -92,6 +92,7 @@ Runs the trainer on a **disposable VM snapshot**; values **idempotent setup**, s
 
 ## Assumptions
 
-- Primary guest OS: **Ubuntu 22.04 LTS** x86_64 with `systemd` and `sudo`.
-- Network is **NAT to host** or isolated host-only; scenarios do not require inbound internet.
+- **Web server** guest: **Ubuntu 22.04 LTS** x86_64 (`apt`, `systemctl`, typical nginx/Apache paths).
+- **Other services** guest: **Rocky Linux** 8 or 9 x86_64 (`dnf`, `systemctl`, often **SELinux enforcing**).
+- Network is **host-only** or internal lab networking between guests; scenarios do not require inbound internet from the public internet.
 - Student has basic Linux shell literacy (cd, editors, systemctl).

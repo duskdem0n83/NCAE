@@ -20,7 +20,7 @@ Design a **shell-centric training program** intended to run primarily inside **O
 
 ## Constraints and non-goals
 
-- **Constraint:** Target a single-user or small-team **lab VM** (VirtualBox). Assume Debian/Ubuntu-like or RHEL-like guests are acceptable; call out assumptions in the vision.
+- **Constraint:** Target a small-team **lab** in VirtualBox: **Ubuntu** for the **web server**, **Rocky Linux** for **all other services**. Call out role/distro assumptions in the vision.
 - **Constraint:** Primary interface is the **shell** (bash); optional TUI later is fine but not required for v1.
 - **Non-goal:** Replacing the official NCAE platform or scoring; this is **unofficial training**.
 - **Non-goal:** Persistent multi-tenant cloud SaaS for v1.

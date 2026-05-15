@@ -11,11 +11,11 @@ def default_scenarios_dir() -> Path:
     cwd = Path.cwd() / "scenarios"
     if cwd.is_dir():
         return cwd.resolve()
-    # Repo-style layout: repo_root/scenarios when cwd is repo root
+    # Installed from NCAE/trainer/ (scenarios next to pyproject.toml)
     here = Path(__file__).resolve().parent
-    repo_scenarios = here.parent.parent.parent / "scenarios"
-    if repo_scenarios.is_dir():
-        return repo_scenarios.resolve()
+    trainer_scenarios = here.parent.parent / "scenarios"
+    if trainer_scenarios.is_dir():
+        return trainer_scenarios.resolve()
     return cwd.resolve()
 
 

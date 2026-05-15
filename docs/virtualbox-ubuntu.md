@@ -1,6 +1,8 @@
-# Ubuntu lab VM in Oracle VirtualBox
+# Ubuntu web server VM in Oracle VirtualBox
 
-Use this when you want a **Linux** environment separate from Windows (closer to NCAE-style practice). The trainer runs **inside the guest** terminal.
+Use this VM for the **web server** role (**Ubuntu**). In this lab model, **Rocky Linux** hosts the other services — see **`docs/virtualbox-rocky.md`** and **`docs/lab-topology.md`**.
+
+The trainer CLI runs **inside whichever guest** you are practicing on (or on Windows for smoke tests only).
 
 ## 1. Install VirtualBox (Windows host)
 
@@ -8,12 +10,12 @@ Install [Oracle VirtualBox](https://www.virtualbox.org/) on Windows. Reboot if t
 
 ## 2. Download Ubuntu ISO
 
-Download **Ubuntu 22.04 LTS desktop** (or server) ISO from [ubuntu.com](https://ubuntu.com/download/desktop). Note where you saved the `.iso` file.
+Download **Ubuntu 22.04 LTS** desktop or server ISO from [ubuntu.com](https://ubuntu.com/download/desktop). Note where you saved the `.iso` file.
 
 ## 3. Create the VM
 
 1. VirtualBox → **New**.
-2. Name: e.g. `ncae-lab`, type **Linux**, version **Ubuntu (64-bit)**.
+2. Name: e.g. `ncae-web`, type **Linux**, version **Ubuntu (64-bit)**.
 3. Memory: **4096 MB** or more if your host has RAM to spare.
 4. Virtual disk: **VDI**, **Dynamically allocated**, **25 GB** or more.
 
@@ -26,6 +28,8 @@ Download **Ubuntu 22.04 LTS desktop** (or server) ISO from [ubuntu.com](https://
    ```bash
    sudo apt update && sudo apt upgrade -y
    ```
+
+Typical web stack practice on this box: **nginx** or **Apache**, TLS certs, site roots under `/var/www`, `systemctl` for the web unit.
 
 ## 5. Guest Additions (shared clipboard, better display, shared folders)
 
@@ -42,7 +46,7 @@ sudo ./VBoxLinuxAdditions.run
 sudo reboot
 ```
 
-If your Ubuntu version offers **Guest Additions from apt** instead, you can use:
+If your Ubuntu version offers **Guest Additions from apt** instead:
 
 ```bash
 sudo apt install -y virtualbox-guest-utils virtualbox-guest-x11
@@ -62,7 +66,7 @@ Pick one:
   cd YOUR_REPO
   ```
 
-- **Shared folder:** VirtualBox **Devices → Shared Folders** → add your Windows project folder → enable **Auto-mount**. After Guest Additions work, the share often appears under `/media/sf_<name>` (you may need to add your user to the `vboxsf` group: `sudo usermod -aG vboxsf $USER` then log out and back in).
+- **Shared folder:** VirtualBox **Devices → Shared Folders** → add your Windows project folder → enable **Auto-mount**. After Guest Additions work, the share often appears under `/media/sf_<name>` (you may need `sudo usermod -aG vboxsf $USER` then log out and back in).
 
 ## 7. Install and run the trainer (inside the VM)
 
@@ -78,14 +82,12 @@ python -m ncae_trainer run tutorial-01
 
 ## 8. Snapshots (strongly recommended)
 
-1. After the steps above succeed, **shut down** the VM cleanly (Ubuntu → Power Off / Shutdown, not “Power off the machine” from VirtualBox unless necessary).
+1. After the steps above succeed, **shut down** the VM cleanly (Ubuntu → Shut Down).
 2. In VirtualBox Manager, select the VM → **Snapshots** → **Take** → name it **`trainer-clean`**.
-3. Before messy practice: **restore** `trainer-clean` when you want a known-good state.
-
-Snapshots are stored on your Windows disk; leave enough free space.
+3. Before messy practice: **restore** `trainer-clean` when you want a known-good web server state.
 
 ## Troubleshooting
 
-- **No scenarios:** run commands from the directory that contains `pyproject.toml` and the `scenarios/` folder (`pwd` should show that path).
+- **No scenarios:** run commands from the directory that contains `pyproject.toml` and the `scenarios/` folder.
 - **`trainer` not found:** use `python -m ncae_trainer …` (same as on Windows).
-- **Slow VM:** close other heavy apps on the host; give the VM more CPUs in **Settings → System → Processor** if you have cores to spare.
+- **Wrong VM for a scenario:** web checks belong on this Ubuntu guest; DNS/mail/DB-style checks belong on the Rocky guest (`docs/virtualbox-rocky.md`).

@@ -73,7 +73,7 @@ This backlog tracks the trainer described in `docs/vision.md` and `docs/engineer
 
    ```powershell
    $env:GITHUB_TOKEN = "<your-token>"
-   .\scripts\import-github-issues.ps1 -Owner "<github-user-or-org>" -Repo "<repo-name>"
+   .\NCAE\trainer\scripts\import-github-issues.ps1 -Owner "duskdem0n83" -Repo "NCAE"
    ```
 
    Optional dry run (no HTTP mutations inside `Invoke-GH`; labels/milestones still print as DRY):
