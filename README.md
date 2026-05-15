@@ -1,5 +1,7 @@
 # NCAE lab (GitHub: duskdem0n83/NCAE)
 
+If **`https://github.com/duskdem0n83/NCAE`** is empty or 404, create the **empty** repo on GitHub first — see **[`docs/FIRST-PUSH.md`](docs/FIRST-PUSH.md)**.
+
 VirtualBox lab for NCAE-style practice: **MikroTik router**, **Ubuntu web server**, **Rocky Linux** per service (DNS, mail, database), plus a **Python trainer** CLI.
 
 ## Repository layout
@@ -43,4 +45,5 @@ python -m ncae_trainer run tutorial-01
 | MikroTik CHR | [`docs/virtualbox-mikrotik.md`](docs/virtualbox-mikrotik.md) |
 | Ubuntu web VM | [`docs/virtualbox-ubuntu.md`](docs/virtualbox-ubuntu.md) |
 | Rocky service VMs | [`docs/virtualbox-rocky.md`](docs/virtualbox-rocky.md) |
+| First push / empty GitHub | [`docs/FIRST-PUSH.md`](docs/FIRST-PUSH.md) |
 | Push / GitHub issues | [`docs/github-setup.md`](docs/github-setup.md) |
